@@ -65,3 +65,4 @@ sentence_transformers/
 datasets/
 tmp/
 temp/
+*.tsbuildinfo
