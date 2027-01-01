@@ -24,14 +24,14 @@ jobs:
       - run: pip install -r requirements-ml.txt
       - run: pytest -q
 
-  # The free Render server has 512 MB. Starting includes downloading the models
-  backend-in-512mb:
+  # The free Render server has 512 MB. 400 here leaves room for Firebase, Gemini and PostgreSQL, which are off in this test
+  backend-memory:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t backend backend
       - run: |
-          docker run -d --name backend --memory 512m --memory-swap 512m -p 8000:8000 backend
+          docker run -d --name backend --memory 400m --memory-swap 400m -p 8000:8000 backend
           curl -fsS --retry 60 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/health | tee health.json
           grep -q '"embeddings":"loaded"' health.json
           for query in "gluten free breakfast" "healthy snacks for kids under \$10" "coffee"; do

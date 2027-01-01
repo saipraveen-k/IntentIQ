@@ -21,7 +21,8 @@ class CrossEncoderService:
         try:
             from app.core.onnx_model import OnnxTextModel
             logger.info(f"Loading CrossEncoder model: {self.model_name}...")
-            self.model = OnnxTextModel(self.model_name, max_tokens=512)
+            # The 8-bit version needs a quarter of the memory and puts results in nearly the same order
+            self.model = OnnxTextModel(self.model_name, max_tokens=512, file="onnx/model_quint8_avx2.onnx")
             self.is_loaded = True
             logger.info("CrossEncoder model loaded successfully.")
         except Exception as e:

@@ -15,10 +15,11 @@ def test_embeddings_match_sentence_transformers():
         embedding_service.encode_batch(TEXTS), reference.encode(TEXTS, normalize_embeddings=True), atol=1e-4
     )
 
-def test_reranking_matches_sentence_transformers():
+def test_reranking_is_close_to_sentence_transformers():
     reference = pytest.importorskip("sentence_transformers").CrossEncoder(cross_encoder_service.model_name, device="cpu")
     cross_encoder_service.load_model()
     assert cross_encoder_service.is_loaded
     scores = dict(cross_encoder_service.rerank("healthy snack", TEXTS))
     expected = reference.predict([("healthy snack", text) for text in TEXTS])
-    np.testing.assert_allclose([scores[i] for i in range(len(TEXTS))], expected, atol=1e-3)
+    assert list(scores) == np.argsort(-expected).tolist()
+    np.testing.assert_allclose([scores[i] for i in range(len(TEXTS))], expected, atol=1)
