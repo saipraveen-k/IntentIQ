@@ -19,7 +19,7 @@ Traditional recommendation systems rely heavily on historical user purchases and
 
 IntentIQ replaces static recommendations with a real-time multi-agent vector discovery engine. As users interact with the storefront—searching, viewing products, or adjusting baskets—IntentIQ recalculates session intent vectors dynamically.
 
-The system combines **FAISS HNSW dense vector search** for fast candidate retrieval, **Sentence Transformers** for 384-dimensional text embeddings, and **Google Gemini 1.5 Flash** (with fallback synthesis) for natural language rationale generation.
+The system combines **FAISS HNSW dense vector search** for fast candidate retrieval, **Sentence Transformers** for 384-dimensional text embeddings, and **Google Gemini Flash** (with fallback synthesis) for natural language rationale generation.
 
 ---
 
@@ -98,7 +98,7 @@ flowchart TB
 | **Caching** | Redis / In-Memory Fallback | User intent vectors and search query caching |
 | **Vector Search** | FAISS HNSW | Dense 384-dimensional vector similarity retrieval |
 | **Embeddings** | `sentence-transformers/all-MiniLM-L6-v2` | Dense vector text representations |
-| **AI / LLM** | Google Gemini 1.5 Flash | Natural language rationale generation |
+| **AI / LLM** | Google Gemini Flash | Natural language rationale generation |
 | **Containerization** | Docker, Docker Compose | Multi-container application deployment |
 
 ---

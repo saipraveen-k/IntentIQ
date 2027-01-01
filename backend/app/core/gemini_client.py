@@ -48,8 +48,8 @@ class GeminiClient:
         current_key = self.api_keys[self.active_key_index]
         try:
             genai_module.configure(api_key=current_key)
-            self.model = genai_module.GenerativeModel("gemini-1.5-flash")
-            logger.info(f"Initialized Gemini 1.5 Flash API client with Key #{self.active_key_index + 1}.")
+            self.model = genai_module.GenerativeModel("gemini-flash-latest")
+            logger.info(f"Initialized Gemini Flash API client with Key #{self.active_key_index + 1}.")
             return True
         except Exception as e:
             logger.warning(f"Could not initialize Gemini API Key #{self.active_key_index + 1} ({e}).")
