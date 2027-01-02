@@ -19,12 +19,10 @@ class CrossEncoderService:
         if self.is_loaded:
             return
         try:
-            from sentence_transformers import CrossEncoder
+            from app.core.onnx_model import OnnxTextModel
             logger.info(f"Loading CrossEncoder model: {self.model_name}...")
-            try:
-                self.model = CrossEncoder(self.model_name, local_files_only=True)
-            except Exception:
-                self.model = CrossEncoder(self.model_name)
+            # The 8-bit version needs a quarter of the memory and puts results in nearly the same order
+            self.model = OnnxTextModel(self.model_name, max_tokens=512, file="onnx/model_quint8_avx2.onnx")
             self.is_loaded = True
             logger.info("CrossEncoder model loaded successfully.")
         except Exception as e:
@@ -45,8 +43,7 @@ class CrossEncoderService:
         
         if self.model and self.is_loaded:
             try:
-                pairs = [[query, text] for text in candidates_to_score]
-                scores = self.model.predict(pairs)
+                scores = self.model.run([(query, text) for text in candidates_to_score])[0][:, 0]
                 indexed_scores = [(idx, float(score)) for idx, score in enumerate(scores)]
                 indexed_scores.sort(key=lambda x: x[1], reverse=True)
                 return indexed_scores[:top_k]

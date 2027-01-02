@@ -1,0 +1,8 @@
+# For training the models and rebuilding the catalogue. The web server doesn't need these.
+--extra-index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch>=2.2.0
+transformers>=4.38.0
+sentence-transformers>=2.6.0
+mlxtend>=0.23.1
+scikit-learn>=1.4.0

@@ -1,14 +1,18 @@
 import os
 import sys
 import logging
-import torch
 import numpy as np
+
+try:
+    import torch
+except ImportError:  # The web server runs without it: see requirements-ml.txt
+    torch = None
 
 from typing import Dict, Any, List, Tuple, Optional
 
 logger = logging.getLogger("intent_iq.recommendation_models")
 
-device = torch.device("cpu")
+device = "cpu"
 
 class RecommendationModelService:
     """
@@ -25,6 +29,10 @@ class RecommendationModelService:
         self.status = "NOT_INITIALIZED"
 
     def load_models(self, backend_dir: str):
+        if torch is None:
+            logger.info("PyTorch isn't installed, so the TwoTower and MultiTaskNCF models stay off. No request uses them.")
+            self.status = "OFF"
+            return
         try:
             sys_path = os.path.abspath(backend_dir)
             if sys_path not in sys.path:
@@ -70,7 +78,7 @@ class RecommendationModelService:
             self.status = "DEGRADED"
             self.is_loaded = False
 
-    def predict_ncf_scores(self, user_emb_rep: torch.Tensor, cand_emb_t: torch.Tensor) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def predict_ncf_scores(self, user_emb_rep: "torch.Tensor", cand_emb_t: "torch.Tensor") -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """
         Predicts CTR, Add-to-cart, and Purchase probabilities.
         """

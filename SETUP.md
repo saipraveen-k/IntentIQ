@@ -45,6 +45,7 @@ venv\Scripts\activate
 ```bash
 pip install -r requirements.txt
 ```
+To train the models or rebuild the catalogue, install `requirements-ml.txt` instead. It adds PyTorch, which the server itself doesn't need.
 
 ### Configure Environment Variables
 Copy `.env.example` to `.env`:
@@ -151,8 +152,8 @@ python verify_pipeline.py
 #### Missing Redis Server
 If Redis is not running locally on `localhost:6379`, IntentIQ automatically switches to `InMemoryRedisFallback`. No manual intervention is required.
 
-#### Missing SentenceTransformers Package
-If `sentence_transformers` is missing from the environment, IntentIQ uses a deterministic hash embedding fallback to keep vector pipelines functional.
+#### Embedding Model Not Downloaded
+If the embedding model can't be downloaded, IntentIQ uses a deterministic hash embedding fallback to keep vector pipelines functional.
 
 #### Port Conflicts
 If port 8000 or 3000 is occupied, specify custom ports:

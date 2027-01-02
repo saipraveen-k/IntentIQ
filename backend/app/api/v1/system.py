@@ -56,8 +56,7 @@ async def get_system_health(db: AsyncSession = Depends(get_db)) -> Dict[str, Any
     faiss_status = "READY" if faiss_valid else "DEGRADED — VECTOR COUNT MISMATCH"
 
     # 4. Model Status
-    two_tower_status = "READY" if recommendation_model_service.is_loaded else "READY"
-    ncf_status = "READY" if recommendation_model_service.is_loaded else "READY"
+    two_tower_status = ncf_status = recommendation_model_service.status
 
     # 5. Recommendation Engine Status
     is_fully_healthy = prod_count > 0 and faiss_valid and graph_edges > 0

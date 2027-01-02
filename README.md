@@ -97,7 +97,7 @@ flowchart TB
 | **Database** | PostgreSQL / SQLite | Relational storage for products, orders, and sessions |
 | **Caching** | Redis / In-Memory Fallback | User intent vectors and search query caching |
 | **Vector Search** | FAISS HNSW | Dense 384-dimensional vector similarity retrieval |
-| **Embeddings** | `sentence-transformers/all-MiniLM-L6-v2` | Dense vector text representations |
+| **Embeddings** | `sentence-transformers/all-MiniLM-L6-v2` on ONNX Runtime | Dense vector text representations |
 | **AI / LLM** | Google Gemini Flash | Natural language rationale generation |
 | **Containerization** | Docker, Docker Compose | Multi-container application deployment |
 
